@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruta AI Engineer</title>
+<meta name="claude:search" content="Panel de estudio para una ruta de 42 semanas hacia AI Engineer. Muestra la clase y la práctica de hoy, permite marcarlas como hechas y deja notas. Enseña porcentaje, racha y fecha estimada de fin sobre una línea de metro con nueve estaciones. También: roadmap, tracker de aprendizaje, plan de estudio.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111418,#f3f5f7);--soft:light-dark(#59616b,#a9b2bd);--line:light-dark(#d9dde2,#333a44);--blue:#0a5cff;--link:light-dark(#0a4fdb,#8db4ff);--red:light-dark(#c91d17,#ff8a84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(16px,calc((100vw - 1080px)/2))}
+h1{font-size:18px;margin:0 0 20px;font-weight:800}h2{font-size:28px;line-height:1.1;margin:0 0 16px;font-weight:800}
+#hoy{background:var(--blue);color:#fff}
+#hoy .g{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px;align-items:end}
+#titulo{font-size:clamp(32px,6vw,52px);line-height:1.05;font-weight:800;margin:4px 0 16px}
+#hoy p{margin:0 0 10px;max-width:60ch}#hoy a{color:#fff;font-weight:600}
+#pct{font-size:clamp(64px,13vw,120px);line-height:.9;font-weight:800;font-variant-numeric:tabular-nums}
+button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:8px 18px;border-radius:8px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
+button.main{background:#fff;color:#0a3fb5;border-color:#fff}button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid #ffb400;outline-offset:3px}
+.bt{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+#aviso{margin-top:12px;font-weight:600}#aviso:empty{display:none}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0 0 36px}dt{color:var(--soft)}dd{margin:0;font-size:24px;font-weight:800;line-height:1.2}
+ol.metro{list-style:none;margin:0;padding:0}
+.est{position:relative;padding:0 0 22px 44px}
+.est::before{content:"";position:absolute;left:11px;top:12px;bottom:-12px;width:8px;background:linear-gradient(var(--blue) var(--p),var(--line) var(--p))}
+.est:last-child::before{display:none}
+.est::after{content:"";position:absolute;left:2px;top:1px;width:26px;height:26px;border-radius:50%;border:6px solid var(--line);background:var(--bg)}
+.est.on::after{border-color:var(--blue)}.est.ok::after{background:var(--blue);border-color:var(--blue)}
+summary{cursor:pointer;min-height:28px;font-weight:800;font-size:18px}summary small{display:block;font:400 15px Figtree,sans-serif;color:var(--soft)}
+h3{font-size:16px;margin:18px 0 4px}
+.dia{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start;border-top:1px solid var(--line);padding:8px 0}
+.dia label{display:grid;place-items:center;width:44px;height:44px;margin-left:-10px}.dia input{width:22px;height:22px;accent-color:var(--blue)}
+.dia a{color:var(--link)}.dia span{display:block;color:var(--soft);font-size:15px}
+textarea{width:100%;min-height:96px;font:16px/1.5 Figtree,sans-serif;padding:12px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+footer{color:var(--soft);font-size:14px}footer a{color:var(--link)}
+@media(max-width:620px){#hoy .g{grid-template-columns:minmax(0,1fr);gap:24px}dl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style></head><body>
+<section class="band" id="hoy"><h1>Ruta AI Engineer</h1><div class="g"><div>
+<div id="donde"></div><div id="titulo" role="heading" aria-level="2">Cargando tu avance…</div>
+<p id="clase"></p><p id="practica"></p>
+<div class="bt"><button class="main" id="hecho" disabled>Marcar como hecha</button><button id="deshacer" hidden>Deshacer la última</button></div>
+<div id="aviso" role="status"></div></div>
+<div><div id="pct">–</div><div id="cuenta"></div></div></div></section>
+<main class="band"><dl><div><dt>Racha</dt><dd id="racha">–</dd></div><div><dt>Ritmo</dt><dd id="ritmo">–</dd></div><div><dt>Terminas</dt><dd id="fin">–</dd></div></dl>
+<h2>Tu nota de esta clase</h2><textarea id="nota" aria-label="Nota de la clase actual" placeholder="Qué entendiste, qué te costó, qué quieres repasar" disabled></textarea><div class="bt" style="margin:10px 0 40px"><button id="guardar" disabled>Guardar nota</button></div>
+<h2>El recorrido</h2><ol class="metro" id="ruta"></ol></main>
+<footer class="band">Plan adaptado de <a href="https://github.com/limeefun/ai-engineer-roadmap">ai-engineer-roadmap</a> (CC BY 4.0), con clases de DataTalks.Club y otros cursos gratuitos. Casi todo el material está en inglés.</footer>
+<script id="plan" type="application/json">__PLAN__</script>
+<script>{
+const $=i=>document.getElementById(i),P=JSON.parse($("plan").textContent),
+esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const D=[];P.etapas.forEach(e=>e.semanas.forEach(s=>s.dias.forEach(d=>D.push({...d,e,s}))));
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),
+dia=s=>{const[a,b,c]=s.split("-");return new Date(a,b-1,c,12)},mas=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x},
+corta=d=>d.toLocaleDateString("es-CO",{day:"numeric",month:"short",year:"numeric"});
+let db=null,A={},notaDe=null,sucia=false,listo=false,ocupado=false;
+$("ruta").innerHTML=P.etapas.map(e=>`<li class="est" id="e${e.n}"><details><summary>${esc(e.nombre)}<small></small></summary>${e.semanas.map(s=>`<h3>Semana ${s.n}: ${esc(s.tema)}</h3>`+s.dias.map(d=>`<div class="dia"><label><input type="checkbox" id="c-${d.id}" data-id="${d.id}" disabled aria-label="${esc(d.t)}"></label><div>${esc(d.t)}<span><a href="${esc(d.u)}">${esc(d.r)}</a>. ${esc(d.p)}.</span></div></div>`).join("")).join("")}</details></li>`).join("");
+const hecho=d=>!!A[d.id]?.hecho;
+function racha(){const f=new Set(D.filter(hecho).map(d=>A[d.id].fecha));let x=dia(iso(new Date())),n=0;
+ if(!f.has(iso(x)))x=mas(x,-1);
+ for(;;){if(f.has(iso(x)))n++;else if(x.getDay()!==0)break;x=mas(x,-1)}return n}
+function pintar(){
+ const n=D.filter(hecho).length,sig=D.find(d=>!hecho(d)),hoy=dia(iso(new Date())),ini=dia(P.inicio);
+ $("pct").textContent=(n&&n<D.length?Math.max(1,Math.floor(n/D.length*100)):n/D.length*100)+" %";
+ $("cuenta").textContent=`${n} de ${D.length} clases`;
+ const r=racha();$("racha").textContent=r+(r===1?" día":" días");
+ let esp=0;for(let x=ini;x<hoy&&esp<D.length;x=mas(x,1))if(x.getDay())esp++;
+ const dif=n-esp;$("ritmo").textContent=hoy<ini&&!n?"Empiezas el "+ini.toLocaleDateString("es-CO",{day:"numeric",month:"long"}):dif<0?`${-dif} por recuperar`:dif<2?"Al día":`${dif-(hoy<ini?0:1)} de ventaja`;
+ $("ritmo").style.color=dif<0?"var(--red)":"";
+ let q=D.length-n,x=hoy<ini&&!n?ini:hoy;if(D.some(d=>hecho(d)&&A[d.id].fecha===iso(hoy)))x=mas(x,1);
+ for(;q>0;x=mas(x,1))if(x.getDay()&&!--q)break;
+ $("fin").textContent=sig?corta(x):"Ruta completa";
+ if(sig){$("donde").textContent=`Semana ${sig.s.n}: ${sig.s.tema}`;$("titulo").textContent=sig.t;
+  $("clase").innerHTML=`Clase: <a href="${esc(sig.u)}">${esc(sig.r)}</a> (unos 45 min)`;$("practica").textContent=`Práctica: ${sig.p} (unos 45 min)`}
+ else{$("donde").textContent="42 semanas";$("titulo").textContent="Terminaste la ruta";$("clase").textContent=$("practica").textContent=""}
+ $("hecho").hidden=!sig;$("hecho").disabled=!listo||ocupado;$("deshacer").hidden=!n;$("deshacer").disabled=ocupado;
+ P.etapas.forEach(e=>{const ds=D.filter(d=>d.e===e),k=ds.filter(hecho).length,el=$("e"+e.n);
+  el.style.setProperty("--p",k/ds.length*100+"%");el.className="est"+(k===ds.length?" ok":k||sig?.e===e?" on":"");
+  el.querySelector("small").textContent=`Semanas ${e.semanas[0].n} a ${e.semanas.at(-1).n}. ${k} de ${ds.length} clases. Proyecto: ${e.proyecto}`});
+ D.forEach(d=>{const c=$("c-"+d.id);c.checked=hecho(d);c.disabled=!listo||ocupado});
+ if(sig&&(notaDe!==sig.id||!sucia)){if(notaDe!==sig.id&&sucia){}else{notaDe=sig.id;$("nota").value=A[sig.id]?.nota||""}}
+ $("nota").disabled=$("guardar").disabled=!listo||!notaDe;
+}
+async function guardar(id,cambio,msg){
+ if(!db||ocupado)return false;ocupado=true;pintar();
+ try{await db.doc("avance/"+id).set({hecho:false,fecha:null,nota:"",...(A[id]||{}),...cambio});A={...A,[id]:{hecho:false,fecha:null,nota:"",...(A[id]||{}),...cambio}};$("aviso").textContent=msg;return true}
+ catch(e){$("aviso").textContent="No se guardó. Revisa tu conexión e inténtalo otra vez.";return false}
+ finally{ocupado=false;pintar()}
+}
+const marcar=(id,si)=>guardar(id,{hecho:si,fecha:si?iso(new Date()):null,ts:si?Date.now():null},si?"Clase guardada.":"Clase desmarcada.");
+async function notaYa(){if(!sucia)return true;const ok=await guardar(notaDe,{nota:$("nota").value.slice(0,8000)},"Nota guardada.");if(ok){sucia=false;pintar()}return ok}
+$("hecho").onclick=async()=>{const s=D.find(d=>!hecho(d));if(s&&await notaYa())marcar(s.id,true)};
+$("deshacer").onclick=()=>{const u=D.filter(hecho).sort((a,b)=>(A[a.id].ts||0)-(A[b.id].ts||0)).at(-1);if(u)marcar(u.id,false)};
+$("ruta").onchange=e=>{const i=e.target.dataset.id;if(i)marcar(i,e.target.checked)};
+$("nota").oninput=()=>{sucia=true;window.claude?.hot?.snapshot(()=>({id:notaDe,v:$("nota").value}))};
+$("guardar").onclick=notaYa;
+window.claude?.hot?.ready?.(d=>{if(d?.id&&d.v){notaDe=d.id;$("nota").value=d.v;sucia=true}});
+pintar();$("titulo").textContent="Cargando tu avance…";
+const t=setTimeout(()=>{if(!listo)$("aviso").textContent="Está tardando en cargar. Abre el panel en claude.ai con tu sesión iniciada."},10000);
+(async()=>{db=window.claude?await window.claude.use("db"):null;
+ if(!db){clearTimeout(t);pintar();$("aviso").textContent="No puedo leer tu avance aquí. Abre el panel en claude.ai con tu sesión iniciada.";return}
+ db.collection("avance").limit(1000).onSnapshot(s=>{A={};s.docs.forEach(x=>A[x.id]=x.data());if(!s.metadata?.fromCache){listo=true;clearTimeout(t);$("aviso").textContent=""}pintar()},()=>{clearTimeout(t);$("aviso").textContent="No pude cargar tu avance. Vuelve a abrir el panel."})})();
+}</script></body></html>

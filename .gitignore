@@ -1,0 +1,4 @@
+.obsidian/workspace*
+__pycache__/
+.env
+privado/
