@@ -21,3 +21,4 @@ Llegar a AI Engineer desde cero, con 1,5 h al día, 6 días por semana (lunes a 
 - 2026-12-27: empezar desde cero. Inicio el 4 de enero de 2027.
 - 2026-12-27: fine-tuning y multimodal quedan como opcionales.
 - 2026-12-27: la siguiente clase es siempre la primera sin marcar; los atrasos mueven la fecha final, no acumulan tareas.
+- 2026-12-28: la clase 1 era solo preparación. Se quitó la práctica repetida de la clase 2 y se añadieron ejercicios de CS50P en las clases 2, 3, 5, 8 y 16. Los números de clase no cambian.

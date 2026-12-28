@@ -5,17 +5,17 @@ Proyecto: **API de notas**
 
 ## Semana 1: Primeros programas
 
-- `d001` **Instala Python, VS Code y uv**. Clase: [Documentación de uv](https://docs.astral.sh/uv/). Práctica: Crea un proyecto con uv y ejecuta un «hola mundo».
-- `d002` **Funciones y variables, parte 1**. Clase: [CS50P, semana 0](https://cs50.harvard.edu/python/weeks/0/). Práctica: Escribe un programa que salude por nombre.
-- `d003` **Funciones y variables, parte 2**. Clase: [CS50P, semana 0](https://cs50.harvard.edu/python/weeks/0/). Práctica: Resuelve 2 ejercicios del problem set 0.
+- `d001` **Preparación: instala Python, VS Code y uv**. Clase: [Documentación de uv](https://docs.astral.sh/uv/). Práctica: Crea un proyecto y saluda por nombre y ciudad.
+- `d002` **Funciones y variables, parte 1**. Clase: [CS50P, semana 0](https://cs50.harvard.edu/python/weeks/0/). Práctica: Resuelve Indoor Voice y Playback Speed del problem set 0.
+- `d003` **Funciones y variables, parte 2**. Clase: [CS50P, semana 0](https://cs50.harvard.edu/python/weeks/0/). Práctica: Resuelve Making Faces, Einstein y Tip Calculator.
 - `d004` **Condicionales**. Clase: [CS50P, semana 1](https://cs50.harvard.edu/python/weeks/1/). Práctica: Escribe un clasificador de notas: insuficiente, aprobado, excelente.
-- `d005` **Condicionales: ejercicios**. Clase: [CS50P, semana 1](https://cs50.harvard.edu/python/weeks/1/). Práctica: Resuelve 2 ejercicios del problem set 1.
+- `d005` **Condicionales: ejercicios**. Clase: [CS50P, semana 1](https://cs50.harvard.edu/python/weeks/1/). Práctica: Resuelve 3 ejercicios del problem set 1.
 - `d006` **Repaso y primer repositorio**. Clase: [GitHub Skills](https://skills.github.com/). Práctica: Sube tus ejercicios de la semana a GitHub.
 
 ## Semana 2: Bucles, errores y librerías
 
 - `d007` **Bucles for y while**. Clase: [CS50P, semana 2](https://cs50.harvard.edu/python/weeks/2/). Práctica: Imprime la tabla de multiplicar de cualquier número.
-- `d008` **Listas y diccionarios**. Clase: [CS50P, semana 2](https://cs50.harvard.edu/python/weeks/2/). Práctica: Resuelve 2 ejercicios del problem set 2.
+- `d008` **Listas y diccionarios**. Clase: [CS50P, semana 2](https://cs50.harvard.edu/python/weeks/2/). Práctica: Resuelve 3 ejercicios del problem set 2.
 - `d009` **Excepciones**. Clase: [CS50P, semana 3](https://cs50.harvard.edu/python/weeks/3/). Práctica: Haz que un programa no falle si escriben letras en vez de números.
 - `d010` **Librerías**. Clase: [CS50P, semana 4](https://cs50.harvard.edu/python/weeks/4/). Práctica: Crea un juego de adivinar el número con random.
 - `d011` **Consumir una API**. Clase: [CS50P, semana 4](https://cs50.harvard.edu/python/weeks/4/). Práctica: Muestra en la terminal un dato obtenido con requests.
@@ -26,7 +26,7 @@ Proyecto: **API de notas**
 - `d013` **Pruebas unitarias**. Clase: [CS50P, semana 5](https://cs50.harvard.edu/python/weeks/5/). Práctica: Escribe 3 pruebas para tu clasificador de notas.
 - `d014` **pytest en la práctica**. Clase: [pytest: primeros pasos](https://docs.pytest.org/en/stable/getting-started.html). Práctica: Haz fallar una prueba y arréglala.
 - `d015` **Leer y escribir archivos**. Clase: [CS50P, semana 6](https://cs50.harvard.edu/python/weeks/6/). Práctica: Guarda una lista de gastos en CSV.
-- `d016` **Archivos: ejercicios**. Clase: [CS50P, semana 6](https://cs50.harvard.edu/python/weeks/6/). Práctica: Resuelve 2 ejercicios del problem set 6.
+- `d016` **Archivos: ejercicios**. Clase: [CS50P, semana 6](https://cs50.harvard.edu/python/weeks/6/). Práctica: Resuelve 3 ejercicios del problem set 6.
 - `d017` **Proyecto: registro de gastos**. Clase: [Tutorial oficial de Python](https://docs.python.org/3/tutorial/). Práctica: Programa agregar y listar gastos.
 - `d018` **Proyecto: registro de gastos, final**. Clase: [pytest: primeros pasos](https://docs.pytest.org/en/stable/getting-started.html). Práctica: Agrega totales por categoría y 3 pruebas.
 

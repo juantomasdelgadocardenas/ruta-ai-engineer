@@ -12,24 +12,24 @@
      "dias": [
       {
        "id": "d001",
-       "t": "Instala Python, VS Code y uv",
+       "t": "Preparación: instala Python, VS Code y uv",
        "r": "Documentación de uv",
        "u": "https://docs.astral.sh/uv/",
-       "p": "Crea un proyecto con uv y ejecuta un «hola mundo»"
+       "p": "Crea un proyecto y saluda por nombre y ciudad"
       },
       {
        "id": "d002",
        "t": "Funciones y variables, parte 1",
        "r": "CS50P, semana 0",
        "u": "https://cs50.harvard.edu/python/weeks/0/",
-       "p": "Escribe un programa que salude por nombre"
+       "p": "Resuelve Indoor Voice y Playback Speed del problem set 0"
       },
       {
        "id": "d003",
        "t": "Funciones y variables, parte 2",
        "r": "CS50P, semana 0",
        "u": "https://cs50.harvard.edu/python/weeks/0/",
-       "p": "Resuelve 2 ejercicios del problem set 0"
+       "p": "Resuelve Making Faces, Einstein y Tip Calculator"
       },
       {
        "id": "d004",
@@ -43,7 +43,7 @@
        "t": "Condicionales: ejercicios",
        "r": "CS50P, semana 1",
        "u": "https://cs50.harvard.edu/python/weeks/1/",
-       "p": "Resuelve 2 ejercicios del problem set 1"
+       "p": "Resuelve 3 ejercicios del problem set 1"
       },
       {
        "id": "d006",
@@ -70,7 +70,7 @@
        "t": "Listas y diccionarios",
        "r": "CS50P, semana 2",
        "u": "https://cs50.harvard.edu/python/weeks/2/",
-       "p": "Resuelve 2 ejercicios del problem set 2"
+       "p": "Resuelve 3 ejercicios del problem set 2"
       },
       {
        "id": "d009",
@@ -132,7 +132,7 @@
        "t": "Archivos: ejercicios",
        "r": "CS50P, semana 6",
        "u": "https://cs50.harvard.edu/python/weeks/6/",
-       "p": "Resuelve 2 ejercicios del problem set 6"
+       "p": "Resuelve 3 ejercicios del problem set 6"
       },
       {
        "id": "d017",
